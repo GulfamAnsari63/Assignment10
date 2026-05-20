@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Students</title>
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+    <nav class="navbar">
+    <a href="/">Home Page</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/students/add">Add Student</a>
+    <a href="/">List of Students</a>
+</nav>
+    <div class="container">
+        <h1>Student List</h1>
+        <a class="btn" href="/students/add">
+            Add Student
+        </a>
+        <br><br>
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+                <th>Marks</th>
+                <th>Actions</th>
+            </tr>
+            <% students.forEach(function(student){ %>
+                <tr>
+                    <td><%= student.id %></td>
+                    <td><%= student.name %></td>
+                    <td><%= student.course %></td>
+                    <td><%= student.marks %></td>
+                    <td>
+
+                        <a href="/students/edit/<%= student.id %>">
+                            Edit
+                        </a>
+                        |
+                        <a
+                            href="/students/delete/<%= student.id %>"
+                            onclick="return confirm('Delete this student?')" >  
+                        Delete
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </table>
+    </div>
+
+</body>
+</html>

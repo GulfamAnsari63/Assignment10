@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+    <a href="/">Home Page</a>
+    <a href="/about">About Us</a>
+    <a href="/contact">Contact Us</a>
+    <a href="/students/add">Add Student</a>
+    <a href="/">List of Students</a>
+
+</nav>
+    <div class="form-container">
+        <h1>Edit Student</h1>
+        <form
+            action="/students/update/<%= student.id %>"
+            method="POST"
+        >
+            <!-- NAME -->
+            <label class="label">
+                <span class="icon">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="30"
+                        height="30"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke="currentColor"
+                            stroke-width="1.25"
+                            d="M7 17v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1a3 3 0 0 0-3-3h-4a3 3 0 0 0-3 3Zm8-9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"
+                        ></path>
+                    </svg>
+                </span>
+
+                <input
+                    type="text"
+                    name="name"
+                    class="input"
+                    value="<%= student.name %>"
+                    required
+                >
+            </label>
+
+
+            <!-- COURSE -->
+            <label class="label">
+                <input
+                    type="text"
+                    name="course"
+                    class="input"
+                    value="<%= student.course %>"
+                    required
+                >
+            </label>
+
+
+            <!-- MARKS -->
+
+            <label class="label">
+                <input type="number" name="marks" class="input" value="<%= student.marks %>" required >
+            </label>
+            <br>
+
+            <button class="ui-btn">
+                 <span>Update Student</span>
+            </button>
+
+        </form>
+        <br>
+        <a href="/">Back</a>
+
+    </div>
+
+</body>
+</html>
